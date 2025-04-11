@@ -9,14 +9,14 @@ import { RiInstagramFill } from "react-icons/ri";
 import { RiFacebookFill } from "react-icons/ri";
 
 const Footer = () => {
-  const { institionData } = useInstitutionData();
+  const { institutionData } = useInstitutionData();
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     {
       icon: RiFacebookFill,
       label: "Facebook",
-      href: institionData ? institionData.institucion_facebook : "/",
+      href: institutionData ? institutionData.institucion_facebook : "/",
     },
     {
       icon: RiInstagramFill,
@@ -38,19 +38,19 @@ const Footer = () => {
   const contactInfo = [
     {
       icon: MapPin,
-      text: institionData?.institucion_direccion,
+      text: institutionData?.institucion_direccion,
     },
     {
       icon: Mail,
-      text: institionData?.institucion_correo1,
+      text: institutionData?.institucion_correo1,
     },
     {
       icon: Phone,
-      text: `Tel: ${institionData?.institucion_telefono1}`,
+      text: `Tel: ${institutionData?.institucion_telefono1}`,
     },
     {
       icon: Smartphone,
-      text: `Cel: ${institionData?.institucion_celular1}`,
+      text: `Cel: ${institutionData?.institucion_celular1}`,
     },
   ];
 
@@ -81,7 +81,7 @@ const Footer = () => {
             <div className="absolute inset-0 z-20">
               <iframe
                 className="w-full h-full border-0"
-                src={institionData?.institucion_api_google_map}
+                src={institutionData?.institucion_api_google_map}
                 allowFullScreen
                 loading="lazy"
                 title="Ubicación UPEA"

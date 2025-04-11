@@ -28,7 +28,7 @@ const AcademicCalendarSection = ({
         className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0"
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div
@@ -56,11 +56,11 @@ const AcademicCalendarSection = ({
             anticipación para que los estudiantes puedan planificar sus
             actividades académicas con tiempo suficiente.
           </SectionText>
-          <motion.div className="flex" whileHover={{ scale: 1.05 }}>
+          <div className="flex">
             <DownloadButton
               href={"/img/informacion-academica/calendario.jpg"}
             />
-          </motion.div>
+          </div>
         </motion.div>
       </motion.div>
     </Section>

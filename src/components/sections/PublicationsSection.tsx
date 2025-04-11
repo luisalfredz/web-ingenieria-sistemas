@@ -43,15 +43,19 @@ const cardVariants = {
 
 const maxItems = 8;
 
-const PublicationsSection = ({ id, bgBackground = false, type = 'carrera' }: PublicationSectionProps) => {
+const PublicationsSection = ({
+  id,
+  bgBackground = false,
+  type = "carrera",
+}: PublicationSectionProps) => {
   const { publication, postgrado, investigacion, loading } = usePublication();
 
-  let publicationData
-  if (type === 'postgrado') {
+  let publicationData;
+  if (type === "postgrado") {
     publicationData = postgrado;
-  } else if (type === 'instituto-investigación') {
+  } else if (type === "instituto-investigación") {
     publicationData = investigacion;
-  } else if (type === 'carrera') {
+  } else if (type === "carrera") {
     publicationData = publication;
   }
 
@@ -75,7 +79,7 @@ const PublicationsSection = ({ id, bgBackground = false, type = 'carrera' }: Pub
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div

@@ -51,7 +51,7 @@ const MisionVisionSection = ({
         className="grid grid-cols-1 lg:grid-cols-3 gap-5"
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={containerVariants}
       >
         <motion.div

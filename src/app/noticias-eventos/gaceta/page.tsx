@@ -56,6 +56,7 @@ const Gaceta = () => {
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   return (
+    <>
     <Section>
       <motion.div
         ref={ref}
@@ -84,6 +85,7 @@ const Gaceta = () => {
           ))}
       </motion.div>
     </Section>
+    </>
   );
 };
 

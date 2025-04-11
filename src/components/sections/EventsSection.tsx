@@ -42,14 +42,18 @@ const cardVariants = {
 };
 const maxItems = 8;
 
-const EventsSection = ({ id, bgBackground = false, type = 'carrera' }: EventSectionProps) => {
+const EventsSection = ({
+  id,
+  bgBackground = false,
+  type = "carrera",
+}: EventSectionProps) => {
   const { events, postgrado, investigación, loading } = useEvents();
-  let eventsData
-  if (type === 'postgrado') {
+  let eventsData;
+  if (type === "postgrado") {
     eventsData = postgrado;
-  } else if (type === 'instituto-investigación') {
+  } else if (type === "instituto-investigación") {
     eventsData = investigación;
-  } else if (type === 'carrera') {
+  } else if (type === "carrera") {
     eventsData = events;
   }
 
@@ -73,7 +77,7 @@ const EventsSection = ({ id, bgBackground = false, type = 'carrera' }: EventSect
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div

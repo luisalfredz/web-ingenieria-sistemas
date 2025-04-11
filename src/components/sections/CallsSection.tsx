@@ -66,7 +66,7 @@ const CallsSection = ({ id, bgBackground = false }: SectionProps) => {
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div

@@ -25,11 +25,11 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
         className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0"
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div
-          className="flex flex-col gap-5 justify-center bg-background opacity-85"
+          className="flex flex-col gap-5 justify-center opacity-85"
           variants={sectionVariants}
         >
           <SectionTitle>Horario Academico</SectionTitle>
@@ -42,9 +42,9 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
             periódicamente para reflejar los avances en la materia y las
             demandas del mercado laboral.
           </SectionText>
-          <motion.div className="flex" whileHover={{ scale: 1.05 }}>
+          <div className="flex">
             <DownloadButton href={"/img/informacion-academica/horario.pdf"} />
-          </motion.div>
+          </div>
         </motion.div>
         <motion.div
           className="w-full md:w-[20rem] mx-auto"

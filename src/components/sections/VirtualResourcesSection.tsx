@@ -59,7 +59,7 @@ const VirtualResourcesSection = ({
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div className="mb-8" variants={headerVariants}>
