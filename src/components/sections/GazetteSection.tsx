@@ -41,15 +41,19 @@ const cardVariants = {
   },
 };
 const maxItems = 8;
-const GacetaSection = ({ id, bgBackground = false, type = 'carrera' }: GazetteSectionProps) => {
+const GacetaSection = ({
+  id,
+  bgBackground = false,
+  type = "carrera",
+}: GazetteSectionProps) => {
   const { gazette, postgrado, investigacion, loading } = useGazette();
 
-  let gazetteData
-  if (type === 'postgrado') {
+  let gazetteData;
+  if (type === "postgrado") {
     gazetteData = postgrado;
-  } else if (type === 'instituto-investigación') {
+  } else if (type === "instituto-investigación") {
     gazetteData = investigacion;
-  } else if (type === 'carrera') {
+  } else if (type === "carrera") {
     gazetteData = gazette;
   }
 
@@ -72,7 +76,7 @@ const GacetaSection = ({ id, bgBackground = false, type = 'carrera' }: GazetteSe
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div

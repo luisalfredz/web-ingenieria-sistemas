@@ -23,7 +23,7 @@ const RegulationsSection = ({ id, bgBackground = false }: SectionProps) => {
         className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6"
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div

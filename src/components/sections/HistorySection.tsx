@@ -84,7 +84,7 @@ const HistorySection = ({
         className="grid grid-cols-1 lg:grid-cols-2 gap-5"
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={containerVariants}
       >
         <motion.div

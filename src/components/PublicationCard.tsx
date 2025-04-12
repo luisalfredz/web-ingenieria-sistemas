@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { CalendarIcon } from "lucide-react";
 import { Course } from "@/types/courses";
@@ -9,6 +9,26 @@ import { Publication } from "@/types/publication";
 import { formatDate } from "@/util/formatDate";
 import PublicationDialog from "./PublicationDialog";
 import { Badge } from "./ui/badge";
+import { motion, useInView } from "framer-motion";
+
+const itemAnimation = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+    scale: 0.95,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring",
+      damping: 12,
+      stiffness: 100,
+    },
+  },
+};
+
 
 export type CardItem = {
   title: string;
@@ -37,6 +57,10 @@ const PublicationCard = ({
   publication,
 }: NewsCardProps) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const cardRef = useRef(null);
+    const isInView = useInView(cardRef, { once: true, amount: 0.3 });
+
+  
 
   // Determine which item to display
   let cardData: CardItem | null = null;
@@ -98,8 +122,19 @@ const PublicationCard = ({
 
   return (
     <>
+      <motion.div
+        ref={cardRef}
+        variants={itemAnimation}
+        initial="hidden"
+        // Solo anima cuando este elemento específico está en vista
+        animate={isInView ? "visible" : "hidden"}
+        whileHover={{
+          scale: 1.03,
+          transition: { duration: 0.2 },
+        }}
+      >
       <Card className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full">
-        <div className="relative h-64 overflow-hidden">
+        <div className="relative h-[25rem] overflow-hidden">
           <img
             src={cardData.imagePath}
             alt={cardData.title}
@@ -127,6 +162,7 @@ const PublicationCard = ({
           </CardDescription>
         </CardHeader>
       </Card>
+    </motion.div >
 
       <PublicationDialog
         data={cardData}

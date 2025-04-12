@@ -11,7 +11,7 @@ const SeeAll = ({ href, className }: SeeAllProps) => {
     <Link
       href={href}
       className={cn(
-        "text-xl group flex items-center hover:text-primary/80 transition-colors",
+        "2xl:text-xl group flex items-center hover:text-primary/80 transition-colors",
         className
       )}
     >

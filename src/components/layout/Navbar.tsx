@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/menubar";
 import Link from "next/link";
 import ModeToggle from "../ThemeModeToggle";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   Drawer,
   DrawerClose,
@@ -18,11 +18,12 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../ui/drawer";
-import { CircleX, Menu } from "lucide-react";
+import { ChevronDown, CircleX, Menu } from "lucide-react";
 import { Separator } from "../ui/separator";
 import Image from "next/image";
-import React, { JSX, useEffect, useState } from "react";
+import React, { useState } from "react";
 import DrawerLink from "../DrawerLink";
+import { cn } from "@/lib/utils";
 
 const menuItems = [
   {
@@ -32,161 +33,72 @@ const menuItems = [
   {
     title: "Acerca de",
     url: "/acerca-de",
-    subMenu: [
-      {
-        title: "Historia",
-        sectionId: "historia",
-      },
-      {
-        title: "Mision vision y objetivos",
-        sectionId: "mision-vision",
-      },
-      {
-        title: "Autoridades",
-        sectionId: "autoridades",
-      },
-      {
-        title: "Recursos virtuales",
-        sectionId: "recursos-virtuales",
-      },
-    ],
   },
   {
-    title: "Académico",
-    url: "/academico",
-    subMenu: [
-      {
-        title: "Ofertas academicas",
-        sectionId: "ofertas",
-      },
-      {
-        title: "Plan de estudios",
-        sectionId: "plan-estudios",
-      },
-      {
-        title: "Horario academico",
-        sectionId: "horarios",
-      },
-      {
-        title: "Calendario academico",
-        sectionId: "calendario",
-      },
-      {
-        title: "Cursos",
-        sectionId: "cursos",
-      },
-      {
-        title: "Seminarios",
-        sectionId: "seminarios",
-      },
-    ],
+    title: "Posgrado",
+    url: "/posgrado",
+  },
+  {
+    title: "Instituto de Investigacion",
+    url: "/instituto-investigacion",
   },
   {
     title: "Noticias y eventos",
     url: "/noticias-eventos",
     subMenu: [
       {
+        title: "Ofertas academicas",
+        url: "/noticias-eventos/ofertas",
+      },
+      {
         title: "Publicaciones",
-        sectionId: "publicaciones",
+        url: "/noticias-eventos/publicaciones",
       },
       {
         title: "Gaceta",
-        sectionId: "gaceta",
+        url: "/noticias-eventos/gaceta",
       },
       {
         title: "Eventos",
-        sectionId: "eventos",
+        url: "/noticias-eventos/eventos",
       },
       {
         title: "Convocatorias",
-        sectionId: "convocatorias",
+        url: "/noticias-eventos/convocatorias",
+      },
+      {
+        title: "Cursos",
+        url: "/noticias-eventos/cursos",
+      },
+      {
+        title: "Seminarios",
+        url: "/noticias-eventos/seminarios",
       },
     ],
-  },
-  {
-    title: "Postgrado",
-    url: "/postgrado",
-  },
-  {
-    title: "Instituto de Investigacion",
-    url: "/instituto-investigacion",
   },
 ];
 
 const Navbar = () => {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
   const isActive =
-    "rounded-none border-b-4 border-b-[var(--primary)] dark:border-b-[var(--primary)]";
-
-  const scrollToSection = (sectionId: string, delay: number = 0): void => {
-    // Use setTimeout to delay the scroll
-    setTimeout(() => {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: "auto", block: "start" });
-      }
-    }, delay);
-  };
-
-  // Función para manejar la navegación y el scroll
-  const handleNavigation = (
-    href: string,
-    sectionId: string,
-    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
-    delay: number = 0
-  ): void => {
-    setIsOpen(false);
-
-    if (pathname === href) {
-      e.preventDefault();
-      // Actualiza la URL con un hash en lugar de un parámetro de búsqueda
-      window.history.pushState({}, "", `${href}#${sectionId}`);
-      scrollToSection(sectionId, delay);
-    }
-  };
-
-  // Efecto para manejar el scroll inicial cuando se carga la página
-  useEffect(() => {
-    const section = searchParams.get("section");
-    if (section) {
-      scrollToSection(section);
-    }
-  }, [pathname, searchParams]);
-
-  const createSectionLink = (
-    href: string,
-    sectionId: string,
-    text: string,
-    scrollDelay: number = 0
-  ): JSX.Element => {
-    const fullHref = `${href}#${sectionId}`;
-
-    return (
-      <Link
-        href={fullHref}
-        onClick={(e) => handleNavigation(href, sectionId, e, scrollDelay)}
-        className="block w-full h-full"
-      >
-        {text}
-      </Link>
-    );
-  };
+    "border-b-4 border-b-[var(--primary)] dark:border-b-[var(--primary)]";
 
   return (
-    <div className="fixed z-[10000] top-0 left-0 right-0 bg-background border-b opacity-90">
+    <div className="fixed z-[40] top-0 left-0 right-0 bg-background border-b opacity-95">
       <div className="container mx-auto flex items-center justify-between h-[5rem] ">
         {/* Logo section */}
         <div className="flex items-center">
           <Image
             src="/img/logos/ingenieria-de-sistemas.webp"
             alt="Logo"
-            className="mr-2 w-12 lg:w-20 2xl:w-16 rounded-xl"
+            className="mr-2 w-12 lg:w-[4rem] 2xl:w-16 rounded-xl"
             width={100}
             height={50}
           />
-          <h1 className="uppercase font-bold 2xl:text-xl">{process.env.NEXT_PUBLIC_APP_NAME}</h1>
+          <h1 className="uppercase font-bold 2xl:text-xl">
+            {process.env.NEXT_PUBLIC_APP_NAME}
+          </h1>
         </div>
         {/* Navigation section */}
         <div className="flex items-center gap-2">
@@ -197,33 +109,36 @@ const Navbar = () => {
                   <Link
                     key={`menu-${_index}`}
                     href={data.url}
-                    className={`${
-                      pathname === data.url && isActive
-                    } px-3 py-1.5 rounded-md text-sm bg-background uppercase 2xl:text-xl`}
+                    className={cn(
+                      "mx-3 py-1.5 text-foreground dark:text-gray-300 rounded-none text-sm bg-background uppercase 2xl:text-[18px] border-b-4 border-b-transparent hover:text-primary hover:dark:text-primary hover:border-b-primary",
+                      pathname === data.url && isActive && "border-b-primary"
+                    )}
                   >
                     {data.title}
                   </Link>
                 ) : (
                   <MenubarMenu key={`menu-${_index}`}>
                     <MenubarTrigger
-                      className={`${
-                        pathname === data.url && isActive
-                      } uppercase 2xl:text-lg`}
+                      className={cn(
+                        "uppercase 2xl:text-[18px] px-0 mx-3 rounded-none  border-b-4 border-b-transparent text-foreground dark:text-gray-300 hover:text-primary hover:dark:text-primary hover:border-b-primary cursor-pointer",
+                        pathname.includes(data.url) && isActive
+                      )}
                     >
-                      {data.title}
+                      {data.title} <ChevronDown size={20} />
                     </MenubarTrigger>
                     <MenubarContent>
                       {data.subMenu.map((subData, _subIndex) => (
                         <MenubarItem
                           key={`subMenu-${_subIndex}`}
-                          className="2xl:text-lg"
+                          className={`2xl:text-lg ${pathname.includes(subData.url) && "bg-primary"}`}
                         >
-                          {createSectionLink(
-                            data.url,
-                            subData.sectionId,
-                            subData.title,
-                            500
-                          )}
+                          <Link
+                            href={subData.url}
+                            className="block w-full h-full"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {subData.title}
+                          </Link>
                         </MenubarItem>
                       ))}
                     </MenubarContent>
@@ -269,15 +184,8 @@ const Navbar = () => {
                             {data.subMenu.map((subData, subIndex) => (
                               <DrawerLink
                                 key={`subMenu-${subIndex}`}
-                                href={`${data.url}#${subData.sectionId}`}
-                                onNavigate={(e) =>
-                                  handleNavigation(
-                                    data.url,
-                                    subData.sectionId,
-                                    e,
-                                    500
-                                  )
-                                }
+                                href={subData.url}
+                                onNavigate={() => setIsOpen(false)}
                               >
                                 {subData.title}
                               </DrawerLink>

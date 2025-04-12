@@ -17,6 +17,10 @@ import SectionTitle from "@/components/SectionTitle";
 import OffertsSection from "@/components/sections/OffertsSection";
 import SeeAll from "@/components/SeeAll";
 import Image from "next/image";
+import StudyPlanSection from "@/components/sections/StudyPlanSection";
+import HorarioSection from "@/components/sections/HorarioSection";
+import AcademicCalendarSection from "@/components/sections/AcademicCalendarSection";
+import VirtualResourcesSection from "@/components/sections/VirtualResourcesSection";
 
 const Home = () => {
   const { videos } = useVideos();
@@ -65,47 +69,19 @@ const Home = () => {
     },
   };
 
-  // Datos de ejemplo para proyectos/documentos
-  // const projects = [
-  //   {
-  //     id: 1,
-  //     title: "Sistema de Gestión Hospitalaria",
-  //     type: "Proyecto",
-  //     description:
-  //       "Desarrollo de un sistema integral para la gestión de hospitales usando React y Node.js",
-  //     authors: "Equipo de estudiantes 2024",
-  //     link: "#",
-  //   },
-  //   {
-  //     id: 2,
-  //     title: "Machine Learning en Agricultura",
-  //     type: "Investigación",
-  //     description:
-  //       "Investigación sobre la aplicación de ML en la optimización de cultivos",
-  //     authors: "Dr. García y estudiantes",
-  //     link: "#",
-  //   },
-  //   {
-  //     id: 3,
-  //     title: "Plan Curricular 2024",
-  //     type: "Documento",
-  //     description:
-  //       "Plan de estudios actualizado de la carrera de Ingeniería de Sistemas",
-  //     authors: "Comité Académico",
-  //     link: "#",
-  //   },
-  // ];
-
   return (
     <>
       <Banner title="Ingeniería de Sistemas" />
 
+      {/* seccion para las gaceta de la carrera */}
+      <VirtualResourcesSection id="recursos-virtuales" noIcon />
+
       {/* Sección de Bienvenida */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ margin: "-100px" }}
+          viewport={{ margin: "-100px", once: true }}
           variants={containerVariants}
         >
           <motion.div variants={itemVariants} className="mb-4">
@@ -157,11 +133,11 @@ const Home = () => {
       </Section>
 
       {/* Sección ¿Por qué estudiar con nosotros? */}
-      <Section bgBackground>
+      <Section>
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ margin: "-100px" }}
+          viewport={{ margin: "-100px", once: true }}
           variants={containerVariants}
         >
           <motion.div variants={itemVariants} className="mb-8">
@@ -222,11 +198,11 @@ const Home = () => {
       </Section>
 
       {/* Sección de Estadísticas */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ margin: "-100px" }}
+          viewport={{ margin: "-100px", once: true }}
           variants={containerVariants}
         >
           <motion.div variants={itemVariants} className="mb-8">
@@ -257,19 +233,18 @@ const Home = () => {
       </Section>
 
       {/* Nueva Sección de Videos */}
-      <Section bgBackground>
+      <Section>
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ margin: "-100px" }}
+          viewport={{ margin: "-100px", once: true }}
           variants={containerVariants}
         >
           <div
-            className={`flex items-center mb-8 ${
-              videos && videos?.length > 3
-                ? "justify-between"
-                : "justify-center md:justify-start"
-            }`}
+            className={`flex items-center mb-8 ${videos && videos?.length > 3
+              ? "justify-between"
+              : "justify-center md:justify-start"
+              }`}
           >
             <motion.div variants={itemVariants}>
               <SectionTitle noIcon>Videos Destacados</SectionTitle>
@@ -292,72 +267,20 @@ const Home = () => {
         </motion.div>
       </Section>
 
-      {/* Nueva Sección de Proyectos y Documentos */}
-      {/* <Section>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <div className="flex justify-between items-center mb-8">
-            <motion.div variants={itemVariants}>
-              <SectionTitle noIcon>Proyectos y Documentos</SectionTitle>
-            </motion.div>
-            <motion.button
-              variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              className="text-blue-600 hover:text-blue-800 flex items-center gap-2"
-            >
-              Repositorio <Github size={16} />
-            </motion.button>
-          </div>
-          <motion.div className="grid md:grid-cols-3 gap-6">
-            {projects.map((project) => (
-              <motion.div
-                key={project.id}
-                variants={cardVariants}
-                whileHover={{ y: -10 }}
-              >
-                <Card className="rounded-lg p-6 shadow-lg">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <span className="inline-block px-3 py-1 text-sm rounded-full bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 mb-2">
-                        {project.type}
-                      </span>
-                      <h3 className="font-semibold text-lg">{project.title}</h3>
-                    </div>
-                    <FileText className="text-gray-400" size={24} />
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
-                    {project.description}
-                  </p>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-500 dark:text-gray-400">
-                      {project.authors}
-                    </span>
-                    <a
-                      href={project.link}
-                      className="text-blue-600 hover:text-blue-800 text-sm font-medium"
-                    >
-                      Ver más →
-                    </a>
-                  </div>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-      </Section> */}
+      <OffertsSection id="ofertas" noIcon  bgBackground/>
 
-      <OffertsSection id="ofertas" noIcon />
+      <StudyPlanSection id="plan-estudios" noIcon />
+
+      <HorarioSection id="horarios" noIcon bgBackground/>
+
+      <AcademicCalendarSection id="calendario" noIcon />
 
       {/* Sección CTA */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ margin: "-100px" }}
+          viewport={{ margin: "-100px", once: true }}
           variants={containerVariants}
         >
           <motion.div
@@ -386,14 +309,6 @@ const Home = () => {
               />
             </motion.div>
           </motion.div>
-          {/* <motion.iframe
-            variants={itemVariants}
-            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Ftu_pagina%2Fposts%2FID_DE_PUBLICACION"
-            width="500"
-            height="600"
-            className="border: none; overflow: hidden;"
-            scrolling="no"
-          ></motion.iframe> */}
         </motion.div>
       </Section>
     </>

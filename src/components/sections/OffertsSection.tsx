@@ -70,14 +70,14 @@ const OffertsSection = ({
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div
           className="flex justify-between items-center mb-8"
           variants={headerVariants}
         >
-          <SectionTitle noIcon={noIcon}>Ofertas académicas</SectionTitle>
+          <SectionTitle noIcon={noIcon}>Nuestras ofertas</SectionTitle>
           <SeeAll href="/academico/ofertas/" />
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

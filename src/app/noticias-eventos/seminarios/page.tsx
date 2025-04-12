@@ -53,37 +53,39 @@ const Seminarios = () => {
   };
 
   return (
-    <Section>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        variants={titleAnimation}
-      >
-        <SectionTitle>Seminarios</SectionTitle>
-      </motion.div>
+    <>
+      <Section>
+        <motion.div
+          ref={ref}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          variants={titleAnimation}
+        >
+          <SectionTitle>Lo ultimo de seminarios</SectionTitle>
+        </motion.div>
 
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-8 gap-6"
-        variants={container}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-      >
-        {seminars &&
-          seminars.map((data, _index) => (
-            <motion.div
-              key={`evento-${_index}`}
-              variants={item}
-              whileHover={{
-                scale: 1.03,
-                transition: { duration: 0.2 },
-              }}
-            >
-              <PublicationCard seminar={data} />
-            </motion.div>
-          ))}
-      </motion.div>
-    </Section>
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-8 gap-6"
+          variants={container}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+        >
+          {seminars &&
+            seminars.map((data, _index) => (
+              <motion.div
+                key={`evento-${_index}`}
+                variants={item}
+                whileHover={{
+                  scale: 1.03,
+                  transition: { duration: 0.2 },
+                }}
+              >
+                <PublicationCard seminar={data} />
+              </motion.div>
+            ))}
+        </motion.div>
+      </Section>
+    </>
   );
 };
 
