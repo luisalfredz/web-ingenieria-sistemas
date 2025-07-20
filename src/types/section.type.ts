@@ -5,6 +5,7 @@ export interface SectionProps {
   id: string;
   bgBackground?: boolean;
   noIcon?: boolean;
+  className?: string;
 }
 
 export interface InstitutionSectionProps extends SectionProps {
@@ -23,13 +24,13 @@ export interface CourseSectionProps extends SectionProps {
 }
 
 export interface PublicationSectionProps extends SectionProps {
-  type?: 'carrera' | 'postgrado' | 'instituto-investigación'
+  type?: "carrera" | "postgrado" | "instituto-investigación";
 }
 
 export interface GazetteSectionProps extends SectionProps {
-  type?: 'carrera' | 'postgrado' | 'instituto-investigación'
+  type?: "carrera" | "postgrado" | "instituto-investigación";
 }
 
 export interface EventSectionProps extends SectionProps {
-  type?: 'carrera' | 'postgrado' | 'instituto-investigación'
+  type?: "carrera" | "postgrado" | "instituto-investigación";
 }

@@ -1,6 +1,6 @@
-import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { buttonVariants } from "./ui/button";
 
 interface SeeAllProps {
   href: string;
@@ -8,16 +8,18 @@ interface SeeAllProps {
 }
 const SeeAll = ({ href, className }: SeeAllProps) => {
   return (
-    <Link
-      href={href}
-      className={cn(
-        "2xl:text-xl group flex items-center hover:text-primary/80 transition-colors",
-        className
-      )}
-    >
-      Ver todas
-      <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-    </Link>
+    <div className="flex justify-center">
+      <Link
+        href={href}
+        className={cn(
+          buttonVariants({ variant: "default" }),
+          "mt-10 dark:text-white",
+          className
+        )}
+      >
+        Ver más
+      </Link>
+    </div>
   );
 };
 
