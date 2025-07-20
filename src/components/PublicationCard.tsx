@@ -6,7 +6,7 @@ import { Event } from "@/types/event";
 import { Call } from "@/types/calls";
 import { Offer } from "@/types/academicOffer";
 import { Publication } from "@/types/publication";
-import { formatDate } from "@/util/formatDate";
+import { formatDate } from "@/utils/formatDate";
 import PublicationDialog from "./PublicationDialog";
 import { Badge } from "./ui/badge";
 import { motion, useInView } from "framer-motion";

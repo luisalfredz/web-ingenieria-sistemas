@@ -1,5 +1,5 @@
 import { ExternalLink } from "@/types/externalLinks";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const useExternalLinks = () => {

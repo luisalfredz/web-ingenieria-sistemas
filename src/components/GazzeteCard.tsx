@@ -2,8 +2,8 @@ import { Gazette } from "@/types/gazette";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { CalendarIcon, Download } from "lucide-react";
 import PdfPreviewer from "./PdfPreviewer";
-import { formatDate } from "@/util/formatDate";
-import { handleDownload } from "@/util/documentDownload";
+import { formatDate } from "@/utils/formatDate";
+import { handleDownload } from "@/utils/documentDownload";
 
 interface GazetteCardProps {
   data: Gazette;

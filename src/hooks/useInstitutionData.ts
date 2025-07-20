@@ -1,5 +1,5 @@
 import { Institution } from "@/types/institution";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const useInstitutionData = () => {

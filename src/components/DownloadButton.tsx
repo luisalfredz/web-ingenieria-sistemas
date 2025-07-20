@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { handleDownload } from "@/util/documentDownload";
+import { handleDownload } from "@/utils/documentDownload";
 
 interface DownloadButtonProps {
   href: string;

@@ -10,7 +10,7 @@ import { CardItem } from "./PublicationCard";
 import { Course } from "@/types/courses";
 import { Event } from "@/types/event";
 import { Call } from "@/types/calls";
-import { formatDate } from "@/util/formatDate";
+import { formatDate } from "@/utils/formatDate";
 import { Dispatch, SetStateAction } from "react";
 import parse from "html-react-parser";
 import { Offer } from "@/types/academicOffer";

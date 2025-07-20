@@ -1,6 +1,6 @@
 // hooks/useAcademicData.ts
 import { AcademicGazette } from "@/types/academicGazette";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const useAcademicData = () => {

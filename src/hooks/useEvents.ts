@@ -1,5 +1,5 @@
 import { Event } from "@/types/event";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const useEvents = () => {
