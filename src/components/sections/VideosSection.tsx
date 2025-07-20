@@ -14,7 +14,6 @@ const maxItems = 3;
 const VideosSection = ({
   id,
   bgBackground = false,
-  noIcon = false,
 }: SectionProps) => {
   const { videos, loading } = useVideos();
   const itemsToShow = videos ? videos.slice(0, maxItems) : [];

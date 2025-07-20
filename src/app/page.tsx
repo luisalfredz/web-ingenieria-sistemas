@@ -17,7 +17,7 @@ const Home = () => {
       <Banner title="Ingeniería de Sistemas" />
 
       {/* seccion para las gaceta de la carrera */}
-      <VirtualResourcesSection id="recursos-virtuales" noIcon />
+      <VirtualResourcesSection id="recursos-virtuales" />
 
       {/* Sección de Bienvenida */}
       <WelcomeSection id="bienvenida" bgBackground />
@@ -29,15 +29,15 @@ const Home = () => {
       <CareerStatsSection id="estadisticas" bgBackground />
 
       {/* Nueva Sección de Videos */}
-      <VideosSection id="videos" noIcon />
+      <VideosSection id="videos" />
 
-      <OffertsSection id="ofertas" noIcon bgBackground />
+      <OffertsSection id="ofertas" bgBackground />
 
-      <StudyPlanSection id="plan-estudios" noIcon />
+      <StudyPlanSection id="plan-estudios" />
 
-      <HorarioSection id="horarios" noIcon bgBackground />
+      <HorarioSection id="horarios" bgBackground />
 
-      <AcademicCalendarSection id="calendario" noIcon />
+      <AcademicCalendarSection id="calendario" />
 
       {/* Sección CTA */}
       <CallToActionSection id="unete" bgBackground />

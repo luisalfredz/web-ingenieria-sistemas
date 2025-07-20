@@ -4,7 +4,6 @@ import { Institution } from "@/types/institution";
 export interface SectionProps {
   id: string;
   bgBackground?: boolean;
-  noIcon?: boolean;
   className?: string;
 }
 

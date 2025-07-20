@@ -13,7 +13,6 @@ const maxItems = 4;
 const OffertsSection = ({
   id,
   bgBackground = false,
-  noIcon = false,
 }: SectionProps) => {
   const { offers, loading } = useOffers();
 
