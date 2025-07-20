@@ -1,6 +1,9 @@
 import { Video } from "@/types/videos";
-import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { CardHeader } from "./ui/card";
 import parse from "html-react-parser";
+import CardCustom from "./CardCustom";
+import CardTitleCustom from "./CardTitleCustom";
+import CardDescriptionCustom from "./CardDescriptionCustom";
 
 interface CardVideoProps {
   video: Video;
@@ -8,17 +11,15 @@ interface CardVideoProps {
 
 const CardVideo = ({ video }: CardVideoProps) => {
   return (
-    <Card className="h-full shadow-lg hover:shadow-xl border-0 opacity-90">
-      <iframe src={video.video_enlace} className="w-full h-64 " />
+    <CardCustom className="h-full shadow-lg hover:shadow-xl border-0 opacity-90">
+      <iframe src={video.video_enlace} className="w-full h-64 rounded-lg" />
       <CardHeader className="opacity-90">
-        <CardTitle className="text-lg hover:text-primary cursor-pointer uppercase">
-          {video.video_titulo}
-        </CardTitle>
-        <CardDescription className="2xl:text-lg">
+        <CardTitleCustom>{video.video_titulo}</CardTitleCustom>
+        <CardDescriptionCustom>
           {parse(video.video_breve_descripcion)}
-        </CardDescription>
+        </CardDescriptionCustom>
       </CardHeader>
-    </Card>
+    </CardCustom>
   );
 };
 
