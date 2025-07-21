@@ -47,7 +47,6 @@ const titleAnimation = {
     },
   },
 };
-const maxItems = 8;
 
 const Gaceta = () => {
   const { gazette } = useGazette();
@@ -57,34 +56,34 @@ const Gaceta = () => {
 
   return (
     <>
-    <Section>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        variants={titleAnimation}
-      >
-        <SectionTitle>Gaceta de la carrera</SectionTitle>
-      </motion.div>
+      <Section id="gaceta">
+        <motion.div
+          ref={ref}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          variants={titleAnimation}
+        >
+          <SectionTitle>Gaceta de la carrera</SectionTitle>
+        </motion.div>
 
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-8 gap-6"
-        variants={container}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-      >
-        {gazette &&
-          gazette.slice(0, maxItems).map((data, _index) => (
-            <motion.div
-              key={`comunicados-${_index}`}
-              variants={cardVariants}
-              whileHover={{ scale: 1.03 }}
-            >
-              <GazetteCard data={data} />
-            </motion.div>
-          ))}
-      </motion.div>
-    </Section>
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-8 gap-6"
+          variants={container}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+        >
+          {gazette &&
+            gazette.map((data, _index) => (
+              <motion.div
+                key={`comunicados-${_index}`}
+                variants={cardVariants}
+                whileHover={{ scale: 1.03 }}
+              >
+                <GazetteCard data={data} />
+              </motion.div>
+            ))}
+        </motion.div>
+      </Section>
     </>
   );
 };
