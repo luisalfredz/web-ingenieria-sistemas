@@ -151,7 +151,10 @@ const PublicationCard = ({
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
-                <Eye size={40} className="text-white" />
+                <div className="flex flex-col items-center text-white">
+                  <Eye size={40} className="mb-2" />
+                  <span className="text-sm">Ver Imagen</span>
+                </div>
               </div>
             </div>
           </a>
