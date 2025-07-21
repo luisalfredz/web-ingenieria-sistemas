@@ -2,8 +2,10 @@ import Section from "../Section";
 import { motion } from "motion/react";
 import SectionTitle from "../SectionTitle";
 import { BrainCircuit, Code2 } from "lucide-react";
-import { Card, CardDescription, CardTitle } from "../ui/card";
 import { SectionProps } from "@/types/section.type";
+import CardCustom from "../CardCustom";
+import CardTitleCustom from "../CardTitleCustom";
+import CardDescriptionCustom from "../CardDescriptionCustom";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -77,15 +79,15 @@ const WelcomeSection = ({ id, bgBackground = false }: SectionProps) => {
               variants={cardVariants}
               whileHover={{ scale: 1.05 }}
             >
-              <Card className="p-6 rounded-lg shadow-lg">
+              <CardCustom className="p-6 rounded-lg shadow-lg">
                 {item.icon}
-                <CardTitle className="text-lg 2xl:text-xl font-semibold mb-2">
+                <CardTitleCustom className="">
                   {item.title}
-                </CardTitle>
-                <CardDescription className="leading-loose 2xl:text-lg">
+                </CardTitleCustom>
+                <CardDescriptionCustom className="normal-case text-md">
                   {item.description}
-                </CardDescription>
-              </Card>
+                </CardDescriptionCustom>
+              </CardCustom>
             </motion.div>
           ))}
         </motion.div>
