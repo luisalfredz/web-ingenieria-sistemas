@@ -2,14 +2,13 @@
 import Banner from "@/components/Banner";
 import OffertsSection from "@/components/sections/OffertsSection";
 import StudyPlanSection from "@/components/sections/StudyPlanSection";
-import HorarioSection from "@/components/sections/HorarioSection";
-import AcademicCalendarSection from "@/components/sections/AcademicCalendarSection";
 import VirtualResourcesSection from "@/components/sections/VirtualResourcesSection";
 import VideosSection from "@/components/sections/VideosSection";
 import WelcomeSection from "@/components/sections/WelcomeSection";
 import StudyBenefitsSection from "@/components/sections/StudyBenefitsSection";
 import CareerStatsSection from "@/components/sections/CareerStatsSection";
 import CallToActionSection from "@/components/sections/CallToActionSection";
+import GacetaSection from "@/components/sections/GazetteSection";
 
 const Home = () => {
   return (
@@ -28,19 +27,19 @@ const Home = () => {
       {/* Sección de Estadísticas */}
       <CareerStatsSection id="estadisticas" bgBackground />
 
+      <GacetaSection id="gaceta" />
+
+      <StudyPlanSection id="plan-estudios" bgBackground />
+
+      <OffertsSection id="ofertas" />
+
       {/* Nueva Sección de Videos */}
-      <VideosSection id="videos" />
+      <VideosSection id="videos" bgBackground />
 
-      <OffertsSection id="ofertas" bgBackground />
-
-      <StudyPlanSection id="plan-estudios" />
-
-      <HorarioSection id="horarios" bgBackground />
-
-      <AcademicCalendarSection id="calendario" />
+      {/* <AcademicCalendarSection id="calendario" /> */}
 
       {/* Sección CTA */}
-      <CallToActionSection id="unete" bgBackground />
+      <CallToActionSection id="unete" />
     </>
   );
 };
